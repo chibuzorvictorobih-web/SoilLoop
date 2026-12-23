@@ -1,0 +1,6 @@
+name,soil_kg,initial_mg_kg,kd_l_kg,wash_l_kg,stages,recovery,treatment,target_mg_kg
+Reference case,1000,250,2,3,4,0.8,0.95,20
+Low retention,1000,150,0.5,2,3,0.75,0.9,10
+Strong retention,1000,500,15,3,6,0.8,0.95,100
+Poor water treatment,1000,250,2,3,4,0.9,0.2,20
+Once-through,1000,250,2,3,4,0,0.95,20
