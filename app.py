@@ -19,6 +19,29 @@ st.markdown("""
 [data-testid="stMetric"] {background:#F1F6F5; border:1px solid #DCE9E6;
 border-radius:12px;padding:14px 16px;}
 [data-testid="stMetricLabel"] {font-weight:600;}
+/* Keep metric values and their units readable at narrow widths and browser zoom. */
+[data-testid="stMetricValue"] {
+  font-size: clamp(1.15rem, 1.9vw, 1.75rem) !important;
+  line-height: 1.25 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+[data-testid="stMetricValue"] > div {
+  font-size: inherit !important;
+  line-height: inherit !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+[data-testid="stMetricLabel"] p,
+[data-testid="stMetricDelta"] > div {
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
