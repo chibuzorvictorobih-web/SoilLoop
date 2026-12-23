@@ -16,8 +16,21 @@ COLORS = ["#64748B", "#087C78", "#E8A54B", "#4F80C3"]
 st.markdown("""
 <style>
 .block-container {max-width: 1280px; padding-top: 2.2rem; padding-bottom: 3rem;}
-[data-testid="stMetric"] {background:#F1F6F5; border:1px solid #DCE9E6;
-border-radius:12px;padding:14px 16px;}
+[data-testid="stMetric"] {
+  background:#F1F6F5; border:1px solid #DCE9E6;
+  border-radius:12px; padding:14px 16px;
+  box-sizing:border-box; min-height:7.75rem; height:100%;
+}
+/* Stretch the summary cards to match the tallest card, without clipping text. */
+[data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] [data-testid="stMetric"]) {
+  align-items: stretch !important;
+}
+[data-testid="stColumn"]:has([data-testid="stMetric"]) > div,
+[data-testid="stColumn"]:has([data-testid="stMetric"]) [data-testid="stVerticalBlock"],
+[data-testid="stColumn"]:has([data-testid="stMetric"]) [data-testid="stElementContainer"]:has([data-testid="stMetric"]) {
+  height:100%;
+}
+[data-testid="stMetricDelta"] svg {display:none !important;}
 [data-testid="stMetricLabel"] {font-weight:600;}
 /* Keep metric values and their units readable at narrow widths and browser zoom. */
 [data-testid="stMetricValue"] {
